@@ -2,45 +2,113 @@ import java.util.ArrayList;
 
 public class Usuario {
 
+    // =========================================================
+    // Atributos privados
+    // =========================================================
     private String nome;
-    private ArrayList<Playlist> playlists = new ArrayList<>();
+    private ArrayList<Playlist> playlists;
 
+    // =========================================================
+    // Construtores
+    // =========================================================
+
+    /**
+     * Construtor padrão — cria usuário com nome genérico.
+     * Usa this() para delegar ao construtor parametrizado.
+     */
+    public Usuario() {
+        this("Usuário Anônimo");
+    }
+
+    /**
+     * Construtor parametrizado — garante estado válido desde a criação.
+     *
+     * @param nome nome do usuário (não pode ser nulo ou vazio)
+     */
     public Usuario(String nome) {
-        this.nome = nome;
+        setNome(nome);
+        this.playlists = new ArrayList<>();
     }
 
-    public String getNome() { return nome; }
+    // =========================================================
+    // Getters
+    // =========================================================
 
-    // Cria uma nova playlist e adiciona à lista do usuário
-    public void criarPlaylist(String nomePlaylist) {
-        Playlist novaPlaylist = new Playlist(nomePlaylist);
-        playlists.add(novaPlaylist);
-        System.out.println("✅ Playlist \"" + nomePlaylist + "\" criada com sucesso!");
+    public String getNome() {
+        return nome;
     }
 
-    // Lista todas as playlists do usuário
+    public int getTotalPlaylists() {
+        return playlists.size();
+    }
+
+    // =========================================================
+    // Setters com validação
+    // =========================================================
+
+    /**
+     * Define o nome do usuário.
+     * @throws IllegalArgumentException se nulo ou vazio
+     */
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome do usuário não pode ser nulo ou vazio.");
+        }
+        this.nome = nome.trim();
+    }
+
+    // =========================================================
+    // Métodos de negócio
+    // =========================================================
+
+    /**
+     * Adiciona uma playlist à conta do usuário.
+     * @throws IllegalArgumentException se a playlist for nula
+     */
+    public void adicionarPlaylist(Playlist playlist) {
+        if (playlist == null) {
+            throw new IllegalArgumentException("Não é possível adicionar uma playlist nula.");
+        }
+        playlists.add(playlist);
+        System.out.println("📋 Playlist \"" + playlist.getNome() + "\" adicionada à conta de " + nome + "!");
+    }
+
+    /** Cria e adiciona uma nova playlist com o nome informado */
+    public void criarPlaylist(String nome) {
+        Playlist nova = new Playlist(nome); // validação já ocorre no construtor de Playlist
+        playlists.add(nova);
+        System.out.println("📋 Playlist \"" + nome + "\" criada com sucesso!");
+    }
+
+    /** Lista todas as playlists do usuário */
     public void listarPlaylists() {
-        System.out.println("\n👤 Playlists de " + nome + ":");
+        System.out.println("\n📂 Playlists de " + nome + ":");
         if (playlists.isEmpty()) {
-            System.out.println("   Nenhuma playlist criada ainda.");
+            System.out.println("  Nenhuma playlist criada ainda.");
             return;
         }
         for (int i = 0; i < playlists.size(); i++) {
             Playlist p = playlists.get(i);
-            System.out.printf("  %d. %s (%d música(s))%n", (i + 1), p.getNome(), p.getTotalMusicas());
+            System.out.printf("  %d. %s (%d música(s))%n", i + 1, p.getNome(), p.getTotalMusicas());
         }
     }
 
-    // Retorna uma playlist pelo índice (base 1)
+    /**
+     * Retorna a playlist pelo índice de exibição (base 1).
+     *
+     * @param indice posição da playlist (começa em 1)
+     * @return Playlist encontrada, ou null se índice inválido
+     */
     public Playlist getPlaylist(int indice) {
         if (indice < 1 || indice > playlists.size()) {
-            System.out.println("❌ Playlist não encontrada!");
+            System.out.println("❌ Playlist inválida!");
             return null;
         }
         return playlists.get(indice - 1);
     }
 
-    public int getTotalPlaylists() {
-        return playlists.size();
+    @Override
+    public String toString() {
+        return String.format("Usuario{nome='%s', playlists=%d}", nome, playlists.size());
     }
 }
