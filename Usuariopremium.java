@@ -50,7 +50,7 @@ public class UsuarioPremium extends Usuario {
     @Override
     public void reproduzirMusica(Musica musica) {
         if (musica == null) {
-            System.out.println("❌ Música inválida!");
+            System.out.println("Música inválida!");
             return;
         }
         System.out.println("🎵✨ Reproduzindo em ALTA QUALIDADE: "
@@ -79,19 +79,19 @@ public class UsuarioPremium extends Usuario {
      */
     public void baixarMusica(Musica musica) {
         if (musica == null) {
-            System.out.println("❌ Música inválida!");
+            System.out.println("Música inválida!");
             return;
         }
         // Verifica duplicata pelo título + artista
         for (Musica m : musicasBaixadas) {
             if (m.getTitulo().equals(musica.getTitulo())
                     && m.getArtista().equals(musica.getArtista())) {
-                System.out.println("ℹ️ \"" + musica.getTitulo() + "\" já está baixada!");
+                System.out.println("\"" + musica.getTitulo() + "\" já está baixada!");
                 return;
             }
         }
         musicasBaixadas.add(musica);
-        System.out.println("⬇️  Música baixada: " + musica.getTitulo() + " - " + musica.getArtista());
+        System.out.println("Música baixada: " + musica.getTitulo() + " - " + musica.getArtista());
     }
 
     /** Lista todas as músicas baixadas pelo usuário Premium */

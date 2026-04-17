@@ -53,8 +53,8 @@ public class UsuarioFree extends Usuario {
     @Override
     public void criarPlaylist(String nome) {
         if (playlists.size() >= MAX_PLAYLISTS) {
-            System.out.println("❌ Limite de " + MAX_PLAYLISTS + " playlists atingido!");
-            System.out.println("💎 Faça upgrade para Premium e tenha playlists ilimitadas!");
+            System.out.println("Limite de " + MAX_PLAYLISTS + " playlists atingido!");
+            System.out.println("Faça upgrade para Premium e tenha playlists ilimitadas!");
             return;
         }
         // Reutiliza a lógica de criação da superclasse
@@ -68,14 +68,14 @@ public class UsuarioFree extends Usuario {
     /** Exibe o anúncio periódico da conta Free */
     private void exibirAnuncio() {
         System.out.println("\n" + "=".repeat(50));
-        System.out.println("📢 ANÚNCIO: Assine Premium e ouça sem interrupções!");
-        System.out.println("💎 Planos a partir de R$ 19,90/mês");
+        System.out.println("ANÚNCIO: Assine Premium e ouça sem interrupções!");
+        System.out.println("Planos a partir de R$ 19,90/mês");
         System.out.println("=".repeat(50) + "\n");
     }
 
     /** Exibe informação sobre upgrade para Premium */
     public void exibirUpgrade() {
-        System.out.println("\n💎 UPGRADE PARA PREMIUM");
+        System.out.println("\nUPGRADE PARA PREMIUM");
         System.out.println("  Playlists ilimitadas | Sem anúncios | Downloads | Alta qualidade");
         System.out.println("  Planos: Mensal (R$ 19,90) | Anual (R$ 199,00) | Familiar (R$ 29,90)");
     }
