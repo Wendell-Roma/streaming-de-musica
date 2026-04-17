@@ -1,83 +1,66 @@
 import java.util.ArrayList;
 
+// Entrega CP4
+
 public class Usuario {
 
     // =========================================================
-    // Atributos privados
+    // Atributos protected — visíveis nas subclasses
     // =========================================================
-    private String nome;
-    private ArrayList<Playlist> playlists;
+    protected String nome;
+    protected String email;
+    protected ArrayList<Playlist> playlists;
+    protected ArrayList<Musica> historicoReproducao;
 
     // =========================================================
-    // Construtores
+    // Construtor
     // =========================================================
-
-    /**
-     * Construtor padrão — cria usuário com nome genérico.
-     * Usa this() para delegar ao construtor parametrizado.
-     */
-    public Usuario() {
-        this("Usuário Anônimo");
-    }
 
     /**
-     * Construtor parametrizado — garante estado válido desde a criação.
-     *
-     * @param nome nome do usuário (não pode ser nulo ou vazio)
+     * Construtor parametrizado.
+     * Chamado pelas subclasses via super(nome, email).
      */
-    public Usuario(String nome) {
+    public Usuario(String nome, String email) {
         setNome(nome);
+        setEmail(email);
         this.playlists = new ArrayList<>();
+        this.historicoReproducao = new ArrayList<>();
     }
 
     // =========================================================
-    // Getters
-    // =========================================================
-
-    public String getNome() {
-        return nome;
-    }
-
-    public int getTotalPlaylists() {
-        return playlists.size();
-    }
-
-    // =========================================================
-    // Setters com validação
+    // Métodos principais
     // =========================================================
 
     /**
-     * Define o nome do usuário.
-     * @throws IllegalArgumentException se nulo ou vazio
+     * Reproduz uma música adicionando-a ao histórico.
+     * Pode ser sobrescrito pelas subclasses (@Override).
      */
-    public void setNome(String nome) {
-        if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nome do usuário não pode ser nulo ou vazio.");
+    public void reproduzirMusica(Musica musica) {
+        if (musica == null) {
+            System.out.println("❌ Música inválida!");
+            return;
         }
-        this.nome = nome.trim();
+        System.out.println("🎵 Reproduzindo: " + musica.getTitulo() + " - " + musica.getArtista());
+        historicoReproducao.add(musica);
     }
 
-    // =========================================================
-    // Métodos de negócio
-    // =========================================================
-
-    /**
-     * Adiciona uma playlist à conta do usuário.
-     * @throws IllegalArgumentException se a playlist for nula
-     */
-    public void adicionarPlaylist(Playlist playlist) {
-        if (playlist == null) {
-            throw new IllegalArgumentException("Não é possível adicionar uma playlist nula.");
+    /** Exibe o histórico de reproduções do usuário */
+    public void exibirHistorico() {
+        System.out.println("\n--- HISTÓRICO DE REPRODUÇÃO de " + nome + " ---");
+        if (historicoReproducao.isEmpty()) {
+            System.out.println("  Nenhuma música reproduzida ainda.");
+            return;
         }
-        playlists.add(playlist);
-        System.out.println("📋 Playlist \"" + playlist.getNome() + "\" adicionada à conta de " + nome + "!");
+        for (int i = 0; i < historicoReproducao.size(); i++) {
+            historicoReproducao.get(i).exibir(i + 1);
+        }
     }
 
-    /** Cria e adiciona uma nova playlist com o nome informado */
+    /** Cria uma playlist — sobrescrito nas subclasses para aplicar regras específicas */
     public void criarPlaylist(String nome) {
-        Playlist nova = new Playlist(nome); // validação já ocorre no construtor de Playlist
+        Playlist nova = new Playlist(nome);
         playlists.add(nova);
-        System.out.println("📋 Playlist \"" + nome + "\" criada com sucesso!");
+        System.out.println("✅ Playlist \"" + nome + "\" criada com sucesso!");
     }
 
     /** Lista todas as playlists do usuário */
@@ -93,12 +76,7 @@ public class Usuario {
         }
     }
 
-    /**
-     * Retorna a playlist pelo índice de exibição (base 1).
-     *
-     * @param indice posição da playlist (começa em 1)
-     * @return Playlist encontrada, ou null se índice inválido
-     */
+    /** Retorna uma playlist pelo índice de exibição (base 1) */
     public Playlist getPlaylist(int indice) {
         if (indice < 1 || indice > playlists.size()) {
             System.out.println("❌ Playlist inválida!");
@@ -107,8 +85,34 @@ public class Usuario {
         return playlists.get(indice - 1);
     }
 
+    public int getTotalPlaylists() {
+        return playlists.size();
+    }
+
+    // =========================================================
+    // Getters e Setters
+    // =========================================================
+
+    public String getNome() { return nome; }
+
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome não pode ser vazio.");
+        }
+        this.nome = nome.trim();
+    }
+
+    public String getEmail() { return email; }
+
+    public void setEmail(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("Email não pode ser vazio.");
+        }
+        this.email = email.trim();
+    }
+
     @Override
     public String toString() {
-        return String.format("Usuario{nome='%s', playlists=%d}", nome, playlists.size());
+        return String.format("Usuario{nome='%s', email='%s'}", nome, email);
     }
 }
