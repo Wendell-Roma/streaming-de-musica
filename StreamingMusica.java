@@ -34,7 +34,7 @@ public class StreamingMusica {
     /** Solicita nome, email e tipo de conta para criar o usuário ativo */
     public static void cadastrarUsuario() {
         System.out.println("\n" + "=".repeat(50));
-        System.out.println("      BEM-VINDO AO STREAMING DE MÚSICA ");
+        System.out.println("       BEM-VINDO AO STREAMING DE MÚSICA ");
         System.out.println("=".repeat(50));
 
         System.out.print("Digite seu nome: ");
@@ -101,7 +101,7 @@ public class StreamingMusica {
 
     private static void exibirMenuFree() {
         UsuarioFree free = (UsuarioFree) usuarioAtivo;
-        System.out.println("MENU FREE — Olá, " + free.getNome() + "!");
+        System.out.println("MENU FREE - Olá, " + free.getNome() + "!");
         System.out.println("-- CATÁLOGO --");
         System.out.println("1.  Cadastrar música no catálogo");
         System.out.println("2.  Listar músicas do catálogo");
@@ -319,7 +319,7 @@ public class StreamingMusica {
         try {
             playlist.adicionarMusica(catalogo.get(num - 1));
         } catch (IllegalArgumentException e) {
-            System.out.println("PAAAAAAAAAAAAGAAAAAAAAAAAAAA CARO" + e.getMessage());
+            System.out.println("x" + e.getMessage());
         }
     }
 
