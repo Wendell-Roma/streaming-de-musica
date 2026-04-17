@@ -37,7 +37,7 @@ public class Usuario {
      */
     public void reproduzirMusica(Musica musica) {
         if (musica == null) {
-            System.out.println("❌ Música inválida!");
+            System.out.println("Música inválida!");
             return;
         }
         System.out.println("🎵 Reproduzindo: " + musica.getTitulo() + " - " + musica.getArtista());
@@ -60,12 +60,12 @@ public class Usuario {
     public void criarPlaylist(String nome) {
         Playlist nova = new Playlist(nome);
         playlists.add(nova);
-        System.out.println("✅ Playlist \"" + nome + "\" criada com sucesso!");
+        System.out.println("Playlist \"" + nome + "\" criada com sucesso!");
     }
 
     /** Lista todas as playlists do usuário */
     public void listarPlaylists() {
-        System.out.println("\n📂 Playlists de " + nome + ":");
+        System.out.println("\nPlaylists de " + nome + ":");
         if (playlists.isEmpty()) {
             System.out.println("  Nenhuma playlist criada ainda.");
             return;
@@ -79,7 +79,7 @@ public class Usuario {
     /** Retorna uma playlist pelo índice de exibição (base 1) */
     public Playlist getPlaylist(int indice) {
         if (indice < 1 || indice > playlists.size()) {
-            System.out.println("❌ Playlist inválida!");
+            System.out.println("Playlist inválida!");
             return null;
         }
         return playlists.get(indice - 1);

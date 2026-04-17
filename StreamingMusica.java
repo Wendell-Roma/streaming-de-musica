@@ -23,7 +23,7 @@ public class StreamingMusica {
             processarOpcao(opcao);
         } while (opcao != 0);
 
-        System.out.println("\n🎵 Obrigado por usar o Sistema de Streaming! Até logo! 🎵");
+        System.out.println("\nObrigado por usar o Sistema de Streaming! Até logo!");
         scanner.close();
     }
 
@@ -34,7 +34,7 @@ public class StreamingMusica {
     /** Solicita nome, email e tipo de conta para criar o usuário ativo */
     public static void cadastrarUsuario() {
         System.out.println("\n" + "=".repeat(50));
-        System.out.println("     🎵 BEM-VINDO AO STREAMING DE MÚSICA 🎵");
+        System.out.println("      BEM-VINDO AO STREAMING DE MÚSICA ");
         System.out.println("=".repeat(50));
 
         System.out.print("Digite seu nome: ");
@@ -44,8 +44,8 @@ public class StreamingMusica {
         String email = scanner.nextLine();
 
         System.out.println("\nEscolha o tipo de conta:");
-        System.out.println("1. 🆓 Free (Gratuito)");
-        System.out.println("2. 💎 Premium (Pago)");
+        System.out.println("1. Free (Gratuito)");
+        System.out.println("2. Premium (Pago)");
         System.out.print("Escolha: ");
         int tipoConta = lerOpcao();
 
@@ -67,15 +67,15 @@ public class StreamingMusica {
                 }
 
                 usuarioAtivo = new UsuarioPremium(nome, email, plano);
-                System.out.println("\n✅ Conta Premium (" + plano + ") criada com sucesso!");
+                System.out.println("\nConta Premium (" + plano + ") criada com sucesso!");
 
             } else {
                 usuarioAtivo = new UsuarioFree(nome, email);
-                System.out.println("\n✅ Conta Free criada com sucesso!");
-                System.out.println("💡 Dica: você pode criar até 3 playlists e ouve anúncios a cada 3 músicas.");
+                System.out.println("\nConta Free criada com sucesso!");
+                System.out.println("Dica: você pode criar até 3 playlists e ouve anúncios a cada 3 músicas.");
             }
         } catch (IllegalArgumentException e) {
-            System.out.println("❌ Erro ao criar conta: " + e.getMessage());
+            System.out.println("Erro ao criar conta: " + e.getMessage());
             System.out.println("Criando conta Free padrão...");
             usuarioAtivo = new UsuarioFree("Usuário", "usuario@email.com");
         }
@@ -101,7 +101,7 @@ public class StreamingMusica {
 
     private static void exibirMenuFree() {
         UsuarioFree free = (UsuarioFree) usuarioAtivo;
-        System.out.println("🆓 MENU FREE — Olá, " + free.getNome() + "!");
+        System.out.println("MENU FREE — Olá, " + free.getNome() + "!");
         System.out.println("-- CATÁLOGO --");
         System.out.println("1.  Cadastrar música no catálogo");
         System.out.println("2.  Listar músicas do catálogo");
@@ -115,13 +115,13 @@ public class StreamingMusica {
         System.out.println("9.  Ver playlists");
         System.out.println("10. Adicionar música à playlist");
         System.out.println("11. Remover música da playlist");
-        System.out.println("12. 💎 Ver planos Premium");
+        System.out.println("12. Ver planos Premium");
         System.out.println("0.  Sair");
     }
 
     private static void exibirMenuPremium() {
         UsuarioPremium premium = (UsuarioPremium) usuarioAtivo;
-        System.out.println("💎 MENU PREMIUM (" + premium.getPlano() + ") — Olá, " + premium.getNome() + "!");
+        System.out.println("MENU PREMIUM (" + premium.getPlano() + ") — Olá, " + premium.getNome() + "!");
         System.out.println("-- CATÁLOGO --");
         System.out.println("1.  Cadastrar música no catálogo");
         System.out.println("2.  Listar músicas do catálogo");
@@ -129,14 +129,14 @@ public class StreamingMusica {
         System.out.println("4.  Buscar por artista");
         System.out.println("5.  Buscar por gênero");
         System.out.println("-- MINHA CONTA --");
-        System.out.println("6.  Reproduzir música ✨ (Alta Qualidade)");
+        System.out.println("6.  Reproduzir música (Alta Qualidade)");
         System.out.println("7.  Ver histórico");
         System.out.println("8.  Criar playlist (ilimitado)");
         System.out.println("9.  Ver playlists");
         System.out.println("10. Adicionar música à playlist");
         System.out.println("11. Remover música da playlist");
-        System.out.println("12. ⬇️  Baixar música");
-        System.out.println("13. 📥 Ver músicas baixadas");
+        System.out.println("12. Baixar música");
+        System.out.println("13. Ver músicas baixadas");
         System.out.println("0.  Sair");
     }
 
@@ -165,7 +165,7 @@ public class StreamingMusica {
             case 12: opcao12();                   break;
             case 13: opcao13();                   break;
             case 0:                               break;
-            default: System.out.println("❌ Opção inválida!");
+            default: System.out.println("Opção inválida!");
         }
     }
 
@@ -187,7 +187,7 @@ public class StreamingMusica {
         if (usuarioAtivo instanceof UsuarioPremium) {
             ((UsuarioPremium) usuarioAtivo).listarMusicasBaixadas();
         } else {
-            System.out.println("❌ Opção inválida!");
+            System.out.println("Opção inválida!");
         }
     }
 
@@ -200,7 +200,7 @@ public class StreamingMusica {
         int num = lerOpcao();
 
         if (num < 1 || num > catalogo.size()) {
-            System.out.println("❌ Índice inválido!");
+            System.out.println("Índice inválido!");
             return;
         }
         // Chama reproduzirMusica() — comportamento varia conforme o tipo (Free ou Premium)
@@ -216,7 +216,7 @@ public class StreamingMusica {
         int num = lerOpcao();
 
         if (num < 1 || num > catalogo.size()) {
-            System.out.println("❌ Índice inválido!");
+            System.out.println("Índice inválido!");
             return;
         }
         ((UsuarioPremium) usuarioAtivo).baixarMusica(catalogo.get(num - 1));
@@ -229,7 +229,7 @@ public class StreamingMusica {
         try {
             usuarioAtivo.criarPlaylist(nome);
         } catch (IllegalArgumentException e) {
-            System.out.println("❌ Erro: " + e.getMessage());
+            System.out.println("Erro: " + e.getMessage());
         }
     }
 
@@ -251,9 +251,9 @@ public class StreamingMusica {
 
         try {
             catalogo.add(new Musica(titulo, artista, duracao, genero));
-            System.out.println("✅ Música cadastrada com sucesso!");
+            System.out.println("Música cadastrada com sucesso!");
         } catch (IllegalArgumentException e) {
-            System.out.println("❌ Erro ao cadastrar: " + e.getMessage());
+            System.out.println("Erro ao cadastrar: " + e.getMessage());
         }
     }
 
@@ -271,11 +271,11 @@ public class StreamingMusica {
         boolean encontrou = false;
         for (Musica m : catalogo) {
             if (m.contemTitulo(busca)) {
-                System.out.println("🔍 " + m.getTitulo() + " - " + m.getArtista());
+                System.out.println("Encontrado: " + m.getTitulo() + " - " + m.getArtista());
                 encontrou = true;
             }
         }
-        if (!encontrou) System.out.println("❌ Nada encontrado.");
+        if (!encontrou) System.out.println("Nada encontrado.");
     }
 
     public static void buscarPorArtista() {
@@ -284,25 +284,25 @@ public class StreamingMusica {
         boolean encontrou = false;
         for (Musica m : catalogo) {
             if (m.contemArtista(busca)) {
-                System.out.println("🎤 " + m.getTitulo() + " [" + m.getArtista() + "]");
+                System.out.println("Encontrado: " + m.getTitulo() + " [" + m.getArtista() + "]");
                 encontrou = true;
             }
         }
-        if (!encontrou) System.out.println("❌ Artista não encontrado.");
+        if (!encontrou) System.out.println("Artista não encontrado.");
     }
 
     public static void buscarPorGenero() {
         System.out.print("\nDigite o gênero: ");
         String busca = scanner.nextLine().trim();
-        if (!validarGenero(busca)) { System.out.println("❌ Gênero inexistente."); return; }
+        if (!validarGenero(busca)) { System.out.println("Gênero inexistente."); return; }
         boolean encontrou = false;
         for (Musica m : catalogo) {
             if (m.getGenero().equalsIgnoreCase(busca)) {
-                System.out.println("📻 " + m.getTitulo() + " (" + m.getGenero() + ")");
+                System.out.println("Encontrado: " + m.getTitulo() + " (" + m.getGenero() + ")");
                 encontrou = true;
             }
         }
-        if (!encontrou) System.out.println("❌ Nenhuma música nesse gênero.");
+        if (!encontrou) System.out.println("Nenhuma música nesse gênero.");
     }
 
     public static void adicionarMusicaPlaylist() {
@@ -315,11 +315,11 @@ public class StreamingMusica {
         if (catalogo.isEmpty()) return;
         System.out.print("Número da música: ");
         int num = lerOpcao();
-        if (num < 1 || num > catalogo.size()) { System.out.println("❌ Inválido!"); return; }
+        if (num < 1 || num > catalogo.size()) { System.out.println("Inválido!"); return; }
         try {
             playlist.adicionarMusica(catalogo.get(num - 1));
         } catch (IllegalArgumentException e) {
-            System.out.println("❌ " + e.getMessage());
+            System.out.println("PAAAAAAAAAAAAGAAAAAAAAAAAAAA CARO" + e.getMessage());
         }
     }
 

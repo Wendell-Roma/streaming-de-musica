@@ -77,7 +77,7 @@ public class Playlist {
             throw new IllegalArgumentException("Não é possível adicionar uma música nula à playlist.");
         }
         musicas.add(musica);
-        System.out.println("✅ \"" + musica.getTitulo() + "\" adicionada à playlist \"" + nome + "\"!");
+        System.out.println("\"" + musica.getTitulo() + "\" adicionada à playlist \"" + nome + "\"!");
     }
 
     /**
@@ -88,16 +88,16 @@ public class Playlist {
      */
     public void removerMusica(int indice) {
         if (indice < 1 || indice > musicas.size()) {
-            System.out.println("❌ Índice inválido! A playlist possui " + musicas.size() + " música(s).");
+            System.out.println("Índice inválido! A playlist possui " + musicas.size() + " música(s).");
             return;
         }
         Musica removida = musicas.remove(indice - 1);
-        System.out.println("🗑️ \"" + removida.getTitulo() + "\" removida da playlist!");
+        System.out.println("\"" + removida.getTitulo() + "\" removida da playlist!");
     }
 
     /** Lista todas as músicas da playlist com duração formatada */
     public void listarMusicas() {
-        System.out.println("\n🎵 Playlist: " + nome + " (" + musicas.size() + " música(s))");
+        System.out.println("\nPlaylist: " + nome + " (" + musicas.size() + " música(s))");
         if (musicas.isEmpty()) {
             System.out.println("  Nenhuma música adicionada ainda.");
             return;
