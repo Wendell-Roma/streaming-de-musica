@@ -121,7 +121,7 @@ public class StreamingMusica {
 
     private static void exibirMenuPremium() {
         UsuarioPremium premium = (UsuarioPremium) usuarioAtivo;
-        System.out.println("MENU PREMIUM (" + premium.getPlano() + ") — Olá, " + premium.getNome() + "!");
+        System.out.println("MENU PREMIUM (" + premium.getPlano() + ") - Olá, " + premium.getNome() + "!");
         System.out.println("-- CATÁLOGO --");
         System.out.println("1.  Cadastrar música no catálogo");
         System.out.println("2.  Listar músicas do catálogo");

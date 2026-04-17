@@ -40,7 +40,7 @@ public class Usuario {
             System.out.println("Música inválida!");
             return;
         }
-        System.out.println("🎵 Reproduzindo: " + musica.getTitulo() + " - " + musica.getArtista());
+        System.out.println("Reproduzindo: " + musica.getTitulo() + " - " + musica.getArtista());
         historicoReproducao.add(musica);
     }
 
