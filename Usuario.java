@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 
-// Entrega CP4
+// Entrega CP5
 
 public class Usuario {
 
     // =========================================================
-    // Atributos protected — visíveis nas subclasses
+    // Atributos protected — visiveis nas subclasses
     // =========================================================
     protected String nome;
     protected String email;
@@ -16,10 +16,6 @@ public class Usuario {
     // Construtor
     // =========================================================
 
-    /**
-     * Construtor parametrizado.
-     * Chamado pelas subclasses via super(nome, email).
-     */
     public Usuario(String nome, String email) {
         setNome(nome);
         setEmail(email);
@@ -28,27 +24,26 @@ public class Usuario {
     }
 
     // =========================================================
-    // Métodos principais
+    // Metodos principais
     // =========================================================
 
     /**
-     * Reproduz uma música adicionando-a ao histórico.
-     * Pode ser sobrescrito pelas subclasses (@Override).
+     * Reproduz uma musica adicionando-a ao historico.
+     * Sobrescrito pelas subclasses com @Override.
      */
     public void reproduzirMusica(Musica musica) {
         if (musica == null) {
-            System.out.println("Música inválida!");
+            System.out.println("Musica invalida!");
             return;
         }
         System.out.println("Reproduzindo: " + musica.getTitulo() + " - " + musica.getArtista());
         historicoReproducao.add(musica);
     }
 
-    /** Exibe o histórico de reproduções do usuário */
     public void exibirHistorico() {
-        System.out.println("\n--- HISTÓRICO DE REPRODUÇÃO de " + nome + " ---");
+        System.out.println("\n--- HISTORICO DE REPRODUCAO de " + nome + " ---");
         if (historicoReproducao.isEmpty()) {
-            System.out.println("  Nenhuma música reproduzida ainda.");
+            System.out.println("  Nenhuma musica reproduzida ainda.");
             return;
         }
         for (int i = 0; i < historicoReproducao.size(); i++) {
@@ -56,14 +51,13 @@ public class Usuario {
         }
     }
 
-    /** Cria uma playlist — sobrescrito nas subclasses para aplicar regras específicas */
+    /** Sobrescrito nas subclasses para aplicar regras especificas */
     public void criarPlaylist(String nome) {
         Playlist nova = new Playlist(nome);
         playlists.add(nova);
         System.out.println("Playlist \"" + nome + "\" criada com sucesso!");
     }
 
-    /** Lista todas as playlists do usuário */
     public void listarPlaylists() {
         System.out.println("\nPlaylists de " + nome + ":");
         if (playlists.isEmpty()) {
@@ -72,14 +66,21 @@ public class Usuario {
         }
         for (int i = 0; i < playlists.size(); i++) {
             Playlist p = playlists.get(i);
-            System.out.printf("  %d. %s (%d música(s))%n", i + 1, p.getNome(), p.getTotalMusicas());
+            // Identifica se e automatica para exibir o tipo
+            if (p instanceof PlaylistAutomatica) {
+                PlaylistAutomatica pa = (PlaylistAutomatica) p;
+                System.out.printf("  %d. [AUTO] %s (%d musica(s)) - criterio: %s%n",
+                    i + 1, p.getNome(), p.getTotalMusicas(), pa.getCriterio());
+            } else {
+                System.out.printf("  %d. %s (%d musica(s))%n",
+                    i + 1, p.getNome(), p.getTotalMusicas());
+            }
         }
     }
 
-    /** Retorna uma playlist pelo índice de exibição (base 1) */
     public Playlist getPlaylist(int indice) {
         if (indice < 1 || indice > playlists.size()) {
-            System.out.println("Playlist inválida!");
+            System.out.println("Playlist invalida!");
             return null;
         }
         return playlists.get(indice - 1);
@@ -87,6 +88,34 @@ public class Usuario {
 
     public int getTotalPlaylists() {
         return playlists.size();
+    }
+
+    public ArrayList<Playlist> getPlaylists() {
+        return playlists;
+    }
+
+    public int getTotalReproducoes() {
+        return historicoReproducao.size();
+    }
+
+    /**
+     * Metodo final — nao pode ser sobrescrito pelas subclasses.
+     * Validacao critica de email que nao deve ser alterada.
+     */
+    public final boolean validarEmail(String email) {
+        return email != null && email.contains("@") && email.contains(".");
+    }
+
+    /**
+     * Exibe informacoes do usuario — sobrescrito nas subclasses para
+     * mostrar detalhes especificos de cada tipo.
+     */
+    public void exibirDetalhes() {
+        System.out.println("\n--- DETALHES DO USUARIO ---");
+        System.out.println("Nome:         " + nome);
+        System.out.println("Email:        " + email);
+        System.out.println("Reproducoes:  " + historicoReproducao.size());
+        System.out.println("Playlists:    " + playlists.size());
     }
 
     // =========================================================
@@ -97,7 +126,7 @@ public class Usuario {
 
     public void setNome(String nome) {
         if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nome não pode ser vazio.");
+            throw new IllegalArgumentException("Nome nao pode ser vazio.");
         }
         this.nome = nome.trim();
     }
@@ -106,7 +135,7 @@ public class Usuario {
 
     public void setEmail(String email) {
         if (email == null || email.trim().isEmpty()) {
-            throw new IllegalArgumentException("Email não pode ser vazio.");
+            throw new IllegalArgumentException("Email nao pode ser vazio.");
         }
         this.email = email.trim();
     }

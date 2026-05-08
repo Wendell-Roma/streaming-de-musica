@@ -1,82 +1,83 @@
-//Entrega CP4
+// Entrega CP5
 
 public class UsuarioFree extends Usuario {
 
     // =========================================================
-    // Atributos privados — específicos da conta Free
+    // Atributos privados — especificos da conta Free
     // =========================================================
     private static final int MAX_PLAYLISTS = 3;
     private int contadorReproducoes;
+    private int totalAnuncios;
 
     // =========================================================
     // Construtor
     // =========================================================
 
-    /**
-     * Construtor de UsuarioFree.
-     * Chama super() para inicializar os atributos da superclasse.
-     *
-     * @param nome  nome do usuário
-     * @param email email do usuário
-     */
     public UsuarioFree(String nome, String email) {
-        super(nome, email); // inicializa nome, email, playlists e histórico
+        super(nome, email);
         this.contadorReproducoes = 0;
+        this.totalAnuncios = 0;
     }
 
     // =========================================================
-    // Sobrescrita de métodos (@Override)
+    // Sobrescrita de metodos (@Override)
     // =========================================================
 
     /**
-     * Reproduz uma música com as regras do plano Free:
-     * incrementa o contador e exibe anúncio a cada 3 músicas.
-     * Chama super.reproduzirMusica() para reutilizar o comportamento base.
+     * Reproduz musica com regras do plano Free:
+     * incrementa contador e exibe anuncio a cada 3 musicas.
      */
     @Override
     public void reproduzirMusica(Musica musica) {
         contadorReproducoes++;
 
-        // Exibe anúncio a cada 3 reproduções
         if (contadorReproducoes % 3 == 0) {
             exibirAnuncio();
         }
 
-        // Delega a lógica base (print + histórico) à superclasse
         super.reproduzirMusica(musica);
     }
 
     /**
-     * Cria uma playlist respeitando o limite de 3 para usuários Free.
-     * Sobrescreve o método da superclasse.
+     * Cria playlist respeitando o limite de 3.
      */
     @Override
     public void criarPlaylist(String nome) {
         if (playlists.size() >= MAX_PLAYLISTS) {
             System.out.println("Limite de " + MAX_PLAYLISTS + " playlists atingido!");
-            System.out.println("Faça upgrade para Premium e tenha playlists ilimitadas!");
+            System.out.println("Faca upgrade para Premium e tenha playlists ilimitadas!");
             return;
         }
-        // Reutiliza a lógica de criação da superclasse
         super.criarPlaylist(nome);
     }
 
+    /**
+     * Exibe detalhes especificos do usuario Free.
+     * Usa upcasting — sobrescreve exibirDetalhes() da superclasse.
+     */
+    @Override
+    public void exibirDetalhes() {
+        super.exibirDetalhes(); // chama a versao da superclasse primeiro
+        System.out.println("Tipo:         Free (Gratuito)");
+        System.out.println("Playlists:    " + playlists.size() + "/" + MAX_PLAYLISTS);
+        System.out.println("Anuncios:     " + totalAnuncios);
+    }
+
     // =========================================================
-    // Métodos específicos de UsuarioFree
+    // Metodos especificos de UsuarioFree
     // =========================================================
 
-    /** Exibe o anúncio periódico da conta Free */
     private void exibirAnuncio() {
+        totalAnuncios++;
         System.out.println("\n" + "=".repeat(50));
-        System.out.println("ANÚNCIO: Assine Premium e ouça sem interrupções!");
-        System.out.println("Planos a partir de R$ 19,90/mês");
+        System.out.println("ANUNCIO: Assine Premium e ouca sem interrupcoes!");
+        System.out.println("Planos a partir de R$ 19,90/mes");
         System.out.println("=".repeat(50) + "\n");
     }
 
-    /** Exibe informação sobre upgrade para Premium */
     public void exibirUpgrade() {
         System.out.println("\nUPGRADE PARA PREMIUM");
-        System.out.println("  Playlists ilimitadas | Sem anúncios | Downloads | Alta qualidade");
+        System.out.println("  Playlists ilimitadas | Sem anuncios | Downloads | Alta qualidade");
         System.out.println("  Planos: Mensal (R$ 19,90) | Anual (R$ 199,00) | Familiar (R$ 29,90)");
     }
 
@@ -87,6 +88,8 @@ public class UsuarioFree extends Usuario {
     public int getContadorReproducoes() { return contadorReproducoes; }
 
     public int getLimitePlaylists() { return MAX_PLAYLISTS; }
+
+    public int getTotalAnuncios() { return totalAnuncios; }
 
     @Override
     public String toString() {
