@@ -1,10 +1,9 @@
-// Entrega CP5
+package br.com.streaming.modelo;
+
+// Entrega CP6
 
 public class UsuarioFree extends Usuario {
 
-    // =========================================================
-    // Atributos privados — especificos da conta Free
-    // =========================================================
     private static final int MAX_PLAYLISTS = 3;
     private int contadorReproducoes;
     private int totalAnuncios;
@@ -20,27 +19,18 @@ public class UsuarioFree extends Usuario {
     }
 
     // =========================================================
-    // Sobrescrita de metodos (@Override)
+    // Sobrescrita (@Override)
     // =========================================================
 
-    /**
-     * Reproduz musica com regras do plano Free:
-     * incrementa contador e exibe anuncio a cada 3 musicas.
-     */
     @Override
     public void reproduzirMusica(Musica musica) {
         contadorReproducoes++;
-
         if (contadorReproducoes % 3 == 0) {
             exibirAnuncio();
         }
-
         super.reproduzirMusica(musica);
     }
 
-    /**
-     * Cria playlist respeitando o limite de 3.
-     */
     @Override
     public void criarPlaylist(String nome) {
         if (playlists.size() >= MAX_PLAYLISTS) {
@@ -51,20 +41,16 @@ public class UsuarioFree extends Usuario {
         super.criarPlaylist(nome);
     }
 
-    /**
-     * Exibe detalhes especificos do usuario Free.
-     * Usa upcasting — sobrescreve exibirDetalhes() da superclasse.
-     */
     @Override
     public void exibirDetalhes() {
-        super.exibirDetalhes(); // chama a versao da superclasse primeiro
+        super.exibirDetalhes();
         System.out.println("Tipo:         Free (Gratuito)");
         System.out.println("Playlists:    " + playlists.size() + "/" + MAX_PLAYLISTS);
         System.out.println("Anuncios:     " + totalAnuncios);
     }
 
     // =========================================================
-    // Metodos especificos de UsuarioFree
+    // Metodos especificos
     // =========================================================
 
     private void exibirAnuncio() {
@@ -86,10 +72,8 @@ public class UsuarioFree extends Usuario {
     // =========================================================
 
     public int getContadorReproducoes() { return contadorReproducoes; }
-
-    public int getLimitePlaylists() { return MAX_PLAYLISTS; }
-
-    public int getTotalAnuncios() { return totalAnuncios; }
+    public int getLimitePlaylists()     { return MAX_PLAYLISTS; }
+    public int getTotalAnuncios()       { return totalAnuncios; }
 
     @Override
     public String toString() {

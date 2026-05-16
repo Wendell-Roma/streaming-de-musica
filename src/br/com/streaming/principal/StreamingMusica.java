@@ -1,30 +1,18 @@
+package br.com.streaming.principal;
+
+// Entrega CP6
+
+import br.com.streaming.modelo.*;
+import br.com.streaming.servico.GeradorRecomendacoes;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// Entrega CP5
-
-/**
- * Classe principal - CP5
- * Polimorfismo em acao:
- * - ArrayList<Usuario> armazena Free e Premium
- * - instanceof e casting para acessar comportamentos especificos
- * - Sistema multi-usuario com login
- * - Playlists automaticas
- * - Estatisticas por tipo de usuario
- */
 public class StreamingMusica {
 
-    // Catalogo global de musicas
-    static ArrayList<Musica> catalogo = new ArrayList<>();
-
-    // Lista polimorfca de usuarios — armazena Free e Premium
-    static ArrayList<Usuario> usuarios = new ArrayList<>();
-
-    // Usuario atualmente logado
-    static Usuario usuarioLogado = null;
-
-    static final String[] GENEROS_VALIDOS = {"Pop", "Rock", "Jazz", "Eletronica", "Hip-Hop", "Classica"};
-    static Scanner scanner = new Scanner(System.in);
+    static ArrayList<Musica> catalogo    = new ArrayList<>();
+    static ArrayList<Usuario> usuarios   = new ArrayList<>();
+    static Usuario usuarioLogado         = null;
+    static Scanner scanner               = new Scanner(System.in);
 
     public static void main(String[] args) {
         adicionarMusicasTeste();
@@ -41,25 +29,26 @@ public class StreamingMusica {
     }
 
     // =========================================================
-    // Menu principal (antes do login)
+    // Menu principal
     // =========================================================
 
     public static void exibirMenuPrincipal() {
         System.out.println("\n" + "=".repeat(50));
         System.out.println("         SISTEMA DE STREAMING DE MUSICA");
         System.out.println("=".repeat(50));
+
         if (usuarioLogado != null) {
-            // Usa instanceof para identificar o tipo e exibir corretamente
             if (usuarioLogado instanceof UsuarioPremium) {
                 UsuarioPremium p = (UsuarioPremium) usuarioLogado;
                 System.out.println("Logado como: " + usuarioLogado.getNome()
                     + " [Premium - " + p.getPlano() + "]");
-            } else if (usuarioLogado instanceof UsuarioFree) {
+            } else {
                 System.out.println("Logado como: " + usuarioLogado.getNome() + " [Free]");
             }
         } else {
             System.out.println("Nenhum usuario logado.");
         }
+
         System.out.println("=".repeat(50));
         System.out.println("1. Criar novo usuario");
         System.out.println("2. Login");
@@ -75,10 +64,10 @@ public class StreamingMusica {
 
     public static void processarMenuPrincipal(int opcao) {
         switch (opcao) {
-            case 1: criarUsuario();          break;
-            case 2: fazerLogin();            break;
-            case 3: listarUsuarios();        break;
-            case 4: exibirEstatisticas();    break;
+            case 1: criarUsuario();       break;
+            case 2: fazerLogin();         break;
+            case 3: listarUsuarios();     break;
+            case 4: exibirEstatisticas(); break;
             case 5:
                 if (usuarioLogado != null) menuConta();
                 else System.out.println("Faca login primeiro!");
@@ -92,9 +81,6 @@ public class StreamingMusica {
     // Sistema multi-usuario
     // =========================================================
 
-    /**
-     * Cria um novo usuario (Free ou Premium) e adiciona ao ArrayList polimorfco.
-     */
     public static void criarUsuario() {
         System.out.println("\n--- CRIAR USUARIO ---");
         System.out.print("Nome: ");
@@ -123,13 +109,9 @@ public class StreamingMusica {
                     case 3:  plano = "Familiar"; break;
                     default: plano = "Mensal";   break;
                 }
-
-                // Upcasting: UsuarioPremium armazenado como Usuario na lista polimorfca
                 usuarios.add(new UsuarioPremium(nome, email, plano));
                 System.out.println("Usuario Premium (" + plano + ") criado com sucesso!");
-
             } else {
-                // Upcasting: UsuarioFree armazenado como Usuario na lista polimorfca
                 usuarios.add(new UsuarioFree(nome, email));
                 System.out.println("Usuario Free criado com sucesso!");
             }
@@ -138,34 +120,22 @@ public class StreamingMusica {
         }
     }
 
-    /**
-     * Exibe lista de usuarios e permite selecionar um para login.
-     * Demonstra polimorfismo: lista de Usuario exibe Free e Premium.
-     */
     public static void fazerLogin() {
         if (usuarios.isEmpty()) {
             System.out.println("Nenhum usuario cadastrado. Crie um primeiro!");
             return;
         }
-
         listarUsuarios();
-        System.out.print("\nEscolha o numero do usuario para login: ");
+        System.out.print("\nEscolha o numero do usuario: ");
         int escolha = lerOpcao();
-
         if (escolha < 1 || escolha > usuarios.size()) {
             System.out.println("Opcao invalida!");
             return;
         }
-
-        // Polimorfismo: a variavel usuarioLogado recebe Free ou Premium
         usuarioLogado = usuarios.get(escolha - 1);
         System.out.println("Login realizado: " + usuarioLogado.getNome());
     }
 
-    /**
-     * Lista todos os usuarios do sistema.
-     * Usa instanceof para exibir o tipo especifico de cada um.
-     */
     public static void listarUsuarios() {
         System.out.println("\n--- USUARIOS CADASTRADOS ---");
         if (usuarios.isEmpty()) {
@@ -174,24 +144,21 @@ public class StreamingMusica {
         }
         for (int i = 0; i < usuarios.size(); i++) {
             Usuario u = usuarios.get(i);
-
-            // instanceof + casting para acessar atributos especificos
             if (u instanceof UsuarioPremium) {
-                UsuarioPremium premium = (UsuarioPremium) u;
+                UsuarioPremium p = (UsuarioPremium) u;
                 System.out.printf("  %d. %s (Premium - %s) | %d reproducoes%n",
-                    i + 1, u.getNome(), premium.getPlano(), u.getTotalReproducoes());
-
+                    i + 1, u.getNome(), p.getPlano(), u.getTotalReproducoes());
             } else if (u instanceof UsuarioFree) {
-                UsuarioFree free = (UsuarioFree) u;
+                UsuarioFree f = (UsuarioFree) u;
                 System.out.printf("  %d. %s (Free) | %d reproducoes | %d/%d playlists%n",
                     i + 1, u.getNome(), u.getTotalReproducoes(),
-                    u.getTotalPlaylists(), free.getLimitePlaylists());
+                    u.getTotalPlaylists(), f.getLimitePlaylists());
             }
         }
     }
 
     // =========================================================
-    // Menu da conta do usuario logado
+    // Menu da conta
     // =========================================================
 
     public static void menuConta() {
@@ -205,21 +172,18 @@ public class StreamingMusica {
 
     public static void exibirMenuConta() {
         System.out.println("\n" + "=".repeat(50));
-
-        // Polimorfismo: instanceof define qual menu exibir
         if (usuarioLogado instanceof UsuarioPremium) {
             exibirMenuPremium();
         } else {
             exibirMenuFree();
         }
-
         System.out.println("=".repeat(50));
         System.out.print("Escolha: ");
     }
 
     private static void exibirMenuFree() {
-        UsuarioFree free = (UsuarioFree) usuarioLogado;
-        System.out.println("MENU FREE - Ola, " + free.getNome() + "!");
+        UsuarioFree f = (UsuarioFree) usuarioLogado;
+        System.out.println("MENU FREE - Ola, " + f.getNome() + "!");
         System.out.println("-- CATALOGO --");
         System.out.println("1.  Cadastrar musica");
         System.out.println("2.  Listar musicas");
@@ -229,7 +193,7 @@ public class StreamingMusica {
         System.out.println("-- MINHA CONTA --");
         System.out.println("6.  Reproduzir musica");
         System.out.println("7.  Ver historico");
-        System.out.println("8.  Criar playlist (max. " + free.getLimitePlaylists() + ")");
+        System.out.println("8.  Criar playlist (max. " + f.getLimitePlaylists() + ")");
         System.out.println("9.  Ver playlists");
         System.out.println("10. Adicionar musica a playlist");
         System.out.println("11. Remover musica da playlist");
@@ -242,8 +206,8 @@ public class StreamingMusica {
     }
 
     private static void exibirMenuPremium() {
-        UsuarioPremium premium = (UsuarioPremium) usuarioLogado;
-        System.out.println("MENU PREMIUM (" + premium.getPlano() + ") - Ola, " + premium.getNome() + "!");
+        UsuarioPremium p = (UsuarioPremium) usuarioLogado;
+        System.out.println("MENU PREMIUM (" + p.getPlano() + ") - Ola, " + p.getNome() + "!");
         System.out.println("-- CATALOGO --");
         System.out.println("1.  Cadastrar musica");
         System.out.println("2.  Listar musicas");
@@ -268,21 +232,20 @@ public class StreamingMusica {
 
     public static void processarMenuConta(int opcao) {
         boolean isPremium = usuarioLogado instanceof UsuarioPremium;
-
         switch (opcao) {
-            case 1:  cadastrarMusica();                        break;
-            case 2:  listarMusicas();                          break;
-            case 3:  buscarPorTitulo();                        break;
-            case 4:  buscarPorArtista();                       break;
-            case 5:  buscarPorGenero();                        break;
-            case 6:  reproduzirMusica();                       break;
-            case 7:  usuarioLogado.exibirHistorico();          break;
-            case 8:  criarPlaylist();                          break;
-            case 9:  usuarioLogado.listarPlaylists();          break;
-            case 10: adicionarMusicaPlaylist();                break;
-            case 11: removerMusicaPlaylist();                  break;
-            case 12: reproduzirPlaylist();                     break;
-            case 13: usuarioLogado.exibirDetalhes();           break;
+            case 1:  cadastrarMusica();                     break;
+            case 2:  listarMusicas();                       break;
+            case 3:  buscarPorTitulo();                     break;
+            case 4:  buscarPorArtista();                    break;
+            case 5:  buscarPorGenero();                     break;
+            case 6:  reproduzirMusica();                    break;
+            case 7:  usuarioLogado.exibirHistorico();       break;
+            case 8:  criarPlaylist();                       break;
+            case 9:  usuarioLogado.listarPlaylists();       break;
+            case 10: adicionarMusicaPlaylist();             break;
+            case 11: removerMusicaPlaylist();               break;
+            case 12: reproduzirPlaylist();                  break;
+            case 13: usuarioLogado.exibirDetalhes();        break;
             case 14:
                 if (isPremium) baixarMusica();
                 else ((UsuarioFree) usuarioLogado).exibirUpgrade();
@@ -304,10 +267,6 @@ public class StreamingMusica {
     // Acoes da conta
     // =========================================================
 
-    /**
-     * Reproduz uma musica usando o metodo polimorfico do usuario logado.
-     * A versao correta (Free ou Premium) e executada automaticamente.
-     */
     public static void reproduzirMusica() {
         listarMusicas();
         if (catalogo.isEmpty()) return;
@@ -316,7 +275,6 @@ public class StreamingMusica {
         if (num < 1 || num > catalogo.size()) {
             System.out.println("Indice invalido!"); return;
         }
-        // Polimorfismo em acao: chama a versao correta de reproduzirMusica()
         usuarioLogado.reproduzirMusica(catalogo.get(num - 1));
     }
 
@@ -324,7 +282,6 @@ public class StreamingMusica {
         System.out.print("\nNome da nova playlist: ");
         String nome = scanner.nextLine();
         try {
-            // Polimorfismo: Free respeita limite, Premium nao
             usuarioLogado.criarPlaylist(nome);
         } catch (IllegalArgumentException e) {
             System.out.println("Erro: " + e.getMessage());
@@ -337,7 +294,8 @@ public class StreamingMusica {
         System.out.print("Numero da playlist: ");
         Playlist p = usuarioLogado.getPlaylist(lerOpcao());
         if (p == null) return;
-        // Polimorfismo: chama reproduzir() — versao correta (Playlist ou PlaylistAutomatica)
+        // Polimorfismo: chama a versao correta de reproduzir()
+        // (Playlist ou PlaylistAutomatica — contrato da interface Reproduzivel)
         p.reproduzir();
     }
 
@@ -349,13 +307,11 @@ public class StreamingMusica {
         if (num < 1 || num > catalogo.size()) {
             System.out.println("Indice invalido!"); return;
         }
-        // Downcasting seguro — ja verificamos com instanceof no chamador
-        ((UsuarioPremium) usuarioLogado).baixarMusica(catalogo.get(num - 1));
+        // Downcasting para UsuarioPremium — ja verificado com instanceof no chamador
+        // Chama baixar() da interface Baixavel
+        ((UsuarioPremium) usuarioLogado).baixar(catalogo.get(num - 1));
     }
 
-    /**
-     * Gera uma PlaylistAutomatica e a adiciona as playlists do usuario logado.
-     */
     public static void gerarPlaylistAutomatica() {
         System.out.println("\n--- PLAYLISTS AUTOMATICAS ---");
         System.out.println("1. Top 10 Mais Tocadas");
@@ -365,31 +321,22 @@ public class StreamingMusica {
         int opcao = lerOpcao();
 
         String criterio;
-        String nomePlaylist;
-
         switch (opcao) {
-            case 2: criterio = "recomendadas"; nomePlaylist = "Recomendadas para Voce"; break;
-            case 3: criterio = "recentes";     nomePlaylist = "Adicionadas Recentemente"; break;
-            default: criterio = "top";         nomePlaylist = "Top 10 Mais Tocadas"; break;
+            case 2: criterio = "recomendadas"; break;
+            case 3: criterio = "recentes";     break;
+            default: criterio = "top";         break;
         }
 
-        // Cria uma PlaylistAutomatica e atualiza com o catalogo
-        PlaylistAutomatica pa = new PlaylistAutomatica(nomePlaylist, criterio);
-        pa.atualizar(catalogo);
-
-        // Adiciona diretamente na lista interna do usuario
+        // Usa o servico GeradorRecomendacoes para criar a PlaylistAutomatica
+        PlaylistAutomatica pa = GeradorRecomendacoes.gerar(criterio, catalogo);
         usuarioLogado.getPlaylists().add(pa);
-        System.out.println("Playlist automatica \"" + nomePlaylist + "\" adicionada com sucesso!");
+        System.out.println("Playlist automatica adicionada com sucesso!");
     }
 
     // =========================================================
-    // Estatisticas do sistema (polimorfismo com instanceof)
+    // Estatisticas
     // =========================================================
 
-    /**
-     * Percorre o ArrayList polimorfco de usuarios e calcula estatisticas
-     * usando instanceof para diferenciar os tipos.
-     */
     public static void exibirEstatisticas() {
         System.out.println("\n--- ESTATISTICAS DO SISTEMA ---");
 
@@ -398,50 +345,45 @@ public class StreamingMusica {
             return;
         }
 
-        int totalUsuarios   = usuarios.size();
-        int totalFree       = 0;
-        int totalPremium    = 0;
-        int reproducoesFree = 0;
-        int reproducoesPremium = 0;
-        int totalAnuncios   = 0;
-        int totalBaixadas   = 0;
+        int totalFree = 0, totalPremium = 0;
+        int repFree = 0, repPremium = 0;
+        int totalAnuncios = 0, totalBaixadas = 0;
 
-        // Itera o ArrayList polimorfco e usa instanceof para extrair dados especificos
         for (Usuario u : usuarios) {
             if (u instanceof UsuarioPremium) {
                 totalPremium++;
-                UsuarioPremium premium = (UsuarioPremium) u;
-                reproducoesPremium += u.getTotalReproducoes();
-                totalBaixadas += premium.getTotalBaixadas();
-
+                repPremium += u.getTotalReproducoes();
+                totalBaixadas += ((UsuarioPremium) u).getTotalBaixadas();
             } else if (u instanceof UsuarioFree) {
                 totalFree++;
-                UsuarioFree free = (UsuarioFree) u;
-                reproducoesFree += u.getTotalReproducoes();
-                totalAnuncios += free.getTotalAnuncios();
+                repFree += u.getTotalReproducoes();
+                totalAnuncios += ((UsuarioFree) u).getTotalAnuncios();
             }
         }
 
-        int totalReproducoes = reproducoesFree + reproducoesPremium;
+        int totalRep = repFree + repPremium;
 
-        System.out.println("Total de usuarios: " + totalUsuarios);
+        System.out.println("Total de usuarios: " + usuarios.size());
         System.out.println("  Free:    " + totalFree + " usuario(s)");
         System.out.println("  Premium: " + totalPremium + " usuario(s)");
-        System.out.println("\nReproducoes totais: " + totalReproducoes);
+        System.out.println("\nReproducoes totais: " + totalRep);
 
-        if (totalReproducoes > 0) {
-            int pctFree    = (reproducoesFree * 100) / totalReproducoes;
-            int pctPremium = (reproducoesPremium * 100) / totalReproducoes;
-            System.out.println("  Free:    " + reproducoesFree + " reproducoes (" + pctFree + "%)");
-            System.out.println("  Premium: " + reproducoesPremium + " reproducoes (" + pctPremium + "%)");
+        if (totalRep > 0) {
+            System.out.printf("  Free:    %d reproducoes (%d%%)%n",
+                repFree, (repFree * 100) / totalRep);
+            System.out.printf("  Premium: %d reproducoes (%d%%)%n",
+                repPremium, (repPremium * 100) / totalRep);
         } else {
-            System.out.println("  Free:    " + reproducoesFree + " reproducoes");
-            System.out.println("  Premium: " + reproducoesPremium + " reproducoes");
+            System.out.println("  Free:    " + repFree);
+            System.out.println("  Premium: " + repPremium);
         }
 
         System.out.println("\nAnuncios exibidos (Free): " + totalAnuncios);
         System.out.println("Musicas baixadas (Premium): " + totalBaixadas);
         System.out.println("Musicas no catalogo: " + catalogo.size());
+
+        // Usa o servico de recomendacoes para exibir distribuicao de generos
+        GeradorRecomendacoes.exibirDistribuicaoGeneros(catalogo);
     }
 
     // =========================================================
@@ -456,7 +398,7 @@ public class StreamingMusica {
         String artista = scanner.nextLine();
         System.out.print("Duracao (segundos, 1-3599): ");
         int duracao = lerOpcao();
-        System.out.println("Generos: Pop, Rock, Jazz, Eletronica, Hip-Hop, Classica");
+        System.out.println("Generos: Pop, Rock, Jazz, Eletrônica, Hip-Hop, Clássica");
         System.out.print("Genero: ");
         String genero = scanner.nextLine();
         try {
@@ -478,40 +420,40 @@ public class StreamingMusica {
     public static void buscarPorTitulo() {
         System.out.print("\nDigite o titulo: ");
         String busca = scanner.nextLine().trim();
-        boolean encontrou = false;
+        boolean achou = false;
         for (Musica m : catalogo) {
             if (m.contemTitulo(busca)) {
                 System.out.println("Encontrado: " + m.getTitulo() + " - " + m.getArtista());
-                encontrou = true;
+                achou = true;
             }
         }
-        if (!encontrou) System.out.println("Nada encontrado.");
+        if (!achou) System.out.println("Nada encontrado.");
     }
 
     public static void buscarPorArtista() {
         System.out.print("\nDigite o artista: ");
         String busca = scanner.nextLine().trim();
-        boolean encontrou = false;
+        boolean achou = false;
         for (Musica m : catalogo) {
             if (m.contemArtista(busca)) {
                 System.out.println("Encontrado: " + m.getTitulo() + " [" + m.getArtista() + "]");
-                encontrou = true;
+                achou = true;
             }
         }
-        if (!encontrou) System.out.println("Artista nao encontrado.");
+        if (!achou) System.out.println("Artista nao encontrado.");
     }
 
     public static void buscarPorGenero() {
         System.out.print("\nDigite o genero: ");
         String busca = scanner.nextLine().trim();
-        boolean encontrou = false;
+        boolean achou = false;
         for (Musica m : catalogo) {
             if (m.getGenero().equalsIgnoreCase(busca)) {
                 System.out.println("Encontrado: " + m.getTitulo() + " (" + m.getGenero() + ")");
-                encontrou = true;
+                achou = true;
             }
         }
-        if (!encontrou) System.out.println("Nenhuma musica nesse genero.");
+        if (!achou) System.out.println("Nenhuma musica nesse genero.");
     }
 
     public static void adicionarMusicaPlaylist() {

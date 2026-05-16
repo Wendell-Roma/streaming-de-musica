@@ -1,12 +1,12 @@
-import java.util.ArrayList;
+package br.com.streaming.modelo;
 
-// Entrega CP5
+// Entrega CP6
+
+import br.com.streaming.util.Validador;
+import java.util.ArrayList;
 
 public class Usuario {
 
-    // =========================================================
-    // Atributos protected — visiveis nas subclasses
-    // =========================================================
     protected String nome;
     protected String email;
     protected ArrayList<Playlist> playlists;
@@ -27,10 +27,6 @@ public class Usuario {
     // Metodos principais
     // =========================================================
 
-    /**
-     * Reproduz uma musica adicionando-a ao historico.
-     * Sobrescrito pelas subclasses com @Override.
-     */
     public void reproduzirMusica(Musica musica) {
         if (musica == null) {
             System.out.println("Musica invalida!");
@@ -51,7 +47,6 @@ public class Usuario {
         }
     }
 
-    /** Sobrescrito nas subclasses para aplicar regras especificas */
     public void criarPlaylist(String nome) {
         Playlist nova = new Playlist(nome);
         playlists.add(nova);
@@ -66,7 +61,6 @@ public class Usuario {
         }
         for (int i = 0; i < playlists.size(); i++) {
             Playlist p = playlists.get(i);
-            // Identifica se e automatica para exibir o tipo
             if (p instanceof PlaylistAutomatica) {
                 PlaylistAutomatica pa = (PlaylistAutomatica) p;
                 System.out.printf("  %d. [AUTO] %s (%d musica(s)) - criterio: %s%n",
@@ -86,30 +80,6 @@ public class Usuario {
         return playlists.get(indice - 1);
     }
 
-    public int getTotalPlaylists() {
-        return playlists.size();
-    }
-
-    public ArrayList<Playlist> getPlaylists() {
-        return playlists;
-    }
-
-    public int getTotalReproducoes() {
-        return historicoReproducao.size();
-    }
-
-    /**
-     * Metodo final — nao pode ser sobrescrito pelas subclasses.
-     * Validacao critica de email que nao deve ser alterada.
-     */
-    public final boolean validarEmail(String email) {
-        return email != null && email.contains("@") && email.contains(".");
-    }
-
-    /**
-     * Exibe informacoes do usuario — sobrescrito nas subclasses para
-     * mostrar detalhes especificos de cada tipo.
-     */
     public void exibirDetalhes() {
         System.out.println("\n--- DETALHES DO USUARIO ---");
         System.out.println("Nome:         " + nome);
@@ -118,25 +88,30 @@ public class Usuario {
         System.out.println("Playlists:    " + playlists.size());
     }
 
+    /** Metodo final — validacao critica que nao pode ser sobrescrita */
+    public final boolean validarEmail(String email) {
+        return Validador.isEmailValido(email);
+    }
+
     // =========================================================
     // Getters e Setters
     // =========================================================
 
-    public String getNome() { return nome; }
+    public String getNome()  { return nome; }
+    public String getEmail() { return email; }
+
+    public int getTotalPlaylists()   { return playlists.size(); }
+    public int getTotalReproducoes() { return historicoReproducao.size(); }
+
+    public ArrayList<Playlist> getPlaylists() { return playlists; }
 
     public void setNome(String nome) {
-        if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nome nao pode ser vazio.");
-        }
+        Validador.exigirNaoVazio(nome, "Nome");
         this.nome = nome.trim();
     }
 
-    public String getEmail() { return email; }
-
     public void setEmail(String email) {
-        if (email == null || email.trim().isEmpty()) {
-            throw new IllegalArgumentException("Email nao pode ser vazio.");
-        }
+        Validador.exigirNaoVazio(email, "Email");
         this.email = email.trim();
     }
 

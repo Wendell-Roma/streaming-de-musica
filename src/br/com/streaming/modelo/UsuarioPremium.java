@@ -1,13 +1,13 @@
+package br.com.streaming.modelo;
+
+// Entrega CP6
+
+import br.com.streaming.servico.Baixavel;
 import java.util.ArrayList;
 
-// Entrega CP5
+public class UsuarioPremium extends Usuario implements Baixavel {
 
-public class UsuarioPremium extends Usuario {
-
-    // =========================================================
-    // Atributos privados — especificos da conta Premium
-    // =========================================================
-    private String plano; // Mensal, Anual, Familiar
+    private String plano;
     private ArrayList<Musica> musicasBaixadas;
 
     // =========================================================
@@ -25,12 +25,9 @@ public class UsuarioPremium extends Usuario {
     }
 
     // =========================================================
-    // Sobrescrita de metodos (@Override)
+    // Sobrescrita (@Override)
     // =========================================================
 
-    /**
-     * Reproduz musica em alta qualidade sem anuncios.
-     */
     @Override
     public void reproduzirMusica(Musica musica) {
         if (musica == null) {
@@ -42,18 +39,11 @@ public class UsuarioPremium extends Usuario {
         historicoReproducao.add(musica);
     }
 
-    /**
-     * Cria playlist sem limite de quantidade.
-     */
     @Override
     public void criarPlaylist(String nome) {
         super.criarPlaylist(nome);
     }
 
-    /**
-     * Exibe detalhes especificos do usuario Premium.
-     * Sobrescreve exibirDetalhes() da superclasse.
-     */
     @Override
     public void exibirDetalhes() {
         super.exibirDetalhes();
@@ -63,23 +53,62 @@ public class UsuarioPremium extends Usuario {
     }
 
     // =========================================================
-    // Metodos especificos de UsuarioPremium
+    // Implementacao da interface Baixavel (@Override)
     // =========================================================
 
-    public void baixarMusica(Musica musica) {
+    @Override
+    public void baixar(Musica musica) {
         if (musica == null) {
             System.out.println("Musica invalida!");
             return;
         }
-        for (Musica m : musicasBaixadas) {
-            if (m.getTitulo().equals(musica.getTitulo())
-                    && m.getArtista().equals(musica.getArtista())) {
-                System.out.println("\"" + musica.getTitulo() + "\" ja esta baixada!");
-                return;
-            }
+        if (estaBaixada(musica)) {
+            System.out.println("\"" + musica.getTitulo() + "\" ja esta baixada!");
+            return;
         }
         musicasBaixadas.add(musica);
         System.out.println("Musica baixada: " + musica.getTitulo() + " - " + musica.getArtista());
+    }
+
+    @Override
+    public void removerDownload(Musica musica) {
+        if (musica == null) return;
+        for (int i = 0; i < musicasBaixadas.size(); i++) {
+            Musica m = musicasBaixadas.get(i);
+            if (m.getTitulo().equals(musica.getTitulo())
+                    && m.getArtista().equals(musica.getArtista())) {
+                musicasBaixadas.remove(i);
+                System.out.println("Download removido: " + musica.getTitulo());
+                return;
+            }
+        }
+        System.out.println("Musica nao encontrada nos downloads.");
+    }
+
+    @Override
+    public boolean estaBaixada(Musica musica) {
+        if (musica == null) return false;
+        for (Musica m : musicasBaixadas) {
+            if (m.getTitulo().equals(musica.getTitulo())
+                    && m.getArtista().equals(musica.getArtista())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public int getTamanhoBaixados() {
+        return musicasBaixadas.size();
+    }
+
+    // =========================================================
+    // Metodos especificos
+    // =========================================================
+
+    /** Mantido para compatibilidade com chamadas do StreamingMusica */
+    public void baixarMusica(Musica musica) {
+        baixar(musica);
     }
 
     public void listarMusicasBaixadas() {
